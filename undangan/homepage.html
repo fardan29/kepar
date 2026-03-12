@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Meet and Greet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero">
+
+    <nav>
+        <a href="#">HOME</a>
+        <a href="#1">BACKSTORY</a>
+        <a href="#2">RUNDOWN</a>
+        <a href="#3">BENEFIT</a>
+        <a href="#4">Venue & Reservation</a>
+    </nav>
+
+    <div class="content">
+
+        <div class="left">
+            <h1>MEET<br>AND<br>GREET</h1>
+            <p>With .Feast and Company</p>
+        </div>
+
+        <div class="right">
+            <h2>COMING SOON</h2>
+
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>DAYS</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>HOURS</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>MINUTES</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>SECONDS</small>
+                </div>
+            </div>
+
+            <a href="https://forms.gle/3767i3QXHweCyxEq6"><button class="btn">REGISTRATION</button></a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const eventDate = new Date("March 30, 2026 19:00:00").getTime();
+
+const timer = setInterval(function(){
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+    if(distance < 0){
+        clearInterval(timer);
+        document.querySelector(".countdown").innerHTML = "EVENT STARTED";
+    }
+
+},1000);
+</script>
+
+<div id="music-control">🔊</div>
+
+<audio id="bg-music" autoplay>
+    <source src="konsekuens.mp3" type="audio/mpeg">
+</audio>
+
+<section class="about reveal" id="1">
+    <div class="about-container">
+        
+        <div class="about-text">
+            <h2>.Feast</h2>
+            <p class="tagline">
+                formed as a response to the feelings of anxiety and uncertainty in modern life.
+            </p>
+
+            <div class="divider"></div>
+            <p>
+                The band started as a place to express honest thoughts, 
+                personal struggles, and social concerns through music.
+            </p>
+
+            <p>
+                Their songs talk about real experiences, emotions, and the 
+                voices of people who are often unheard.
+            </p>
+
+            <p class="closing">
+                Their music is not only meant to be heard, but to be felt.
+            </p>
+        </div>
+
+        <div class="about-image">
+            <img src="image 2.png" alt="Feast Band">
+        </div>
+
+    </div>
+</section>
+
+<section class="flow reveal" id="2">
+    <div class="flow-header">
+        <h2>The Flow of the Night</h2>
+        <p>Step by step</p>
+        <div class="flow-divider"></div>
+    </div>
+
+<div class="timeline">
+    <div class="timeline-item">
+        <div class="time">16.00</div>
+        <div class="dot"></div>
+        <div class="timeline-text">
+            <h3>Arrival & Registration</h3>
+            <p>Guests arrive at the building lobby and check in.</p>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="time">17.00</div>
+        <div class="dot"></div>
+        <div class="timeline-text">
+            <h3>Opening Session</h3>
+            <p>A brief opening to welcome guests.</p>
+        </div>
+    </div>
+
+    <div class="timeline-item active">
+        <div class="time">18.00</div>
+        <div class="dot"></div>
+        <div class="timeline-text">
+            <h3>Meet & Greet Session with .Feast</h3>
+            <p>An intimate session for interaction.</p>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="time">19.30</div>
+        <div class="dot"></div>
+        <div class="timeline-text">
+            <h3>Closing Session</h3>
+            <p>Final moments and farewell.</p>
+        </div>
+    </div>
+</div>
+
+<div class="event-type">
+    <h4>Event Type</h4>
+    <p>🏢 Indoor Building • Main Hall</p> 
+</div>
+</section>
+
+<section class="benefit reveal" id="3">
+
+    <div class="benefit-header">
+        <h2>BENEFIT</h2>
+        <p>Why Is This Meet & Greet Different?</p>
+        <div class="line"></div>
+    </div>
+
+    <div class="benefit-container">
+        
+        <div class="benefit-card">
+            <img src="image 3.png">
+            <h3>Exclusive Merchandise</h3>
+        </div>
+
+        <div class="benefit-card">
+            <img src="image 4.png">
+            <h3>Exclusive Album</h3>
+        </div>
+
+        <div class="benefit-card">
+            <img src="image 5.png">
+            <h3>Photo Session</h3>
+        </div>
+    </div>
+
+</section>
+
+<section class="venue-section reveal" id="4">
+    <div class="venue-container">
+
+        <h2 class="venue-title">Venue and Reservation</h2>
+
+        <div class="venue-box">
+
+            <img src="image 6.png" alt="PIC Creative Space" class="venue-image">
+
+            <div class="venue-desc">
+                <p><strong>PIC Creative Space Jakarta</strong></p>
+                <p>Wisma Staco</p>
+                <p>Jl. Raya Casablanca No.Kav 18</p>
+                <p>Jakarta 12870</p>
+                <p>Capacity: 80 Guests</p>
+            </div>
+
+            <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2956626176233!2d106.84017999999999!3d-6.224692000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f381f6eb29cb%3A0xb72e06cf29172df5!2sPIC%20Creative%20Space!5e0!3m2!1sid!2sid!4v1773284897785!5m2!1sid!2sid"
+            width="100%" height="350" style="border:0;" loading="lazy">
+            </iframe>
+
+            <div class="venue-info">
+                <div class="venue-dot"></div>
+                <div>
+                    <p>PIC Creative Space Jakarta</p>
+                    <p>15 August 2026</p>
+                </div>
+            </div>
+
+            <div class="reserve-box">
+                <h3>RESERVE YOUR SEAT</h3>
+                <a href="https://forms.gle/3767i3QXHweCyxEq6" class="reserve-link">
+                    Register Here
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script>
+function reveal(){
+    const reveals = document.querySelectorAll(".reveal");
+
+    for(let i=0;i<reveals.length;i++){
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 120;
+
+        if(elementTop < windowHeight - elementVisible){
+            reveals[i].classList.add("active");
+        }
+    }
+}
+
+window.addEventListener("scroll", reveal);
+</script>
+
+<!-- MUSIC CONTROL -->
+
+<script>
+const music = document.getElementById("bg-music");
+const control = document.getElementById("music-control");
+
+/* play setelah user klik halaman (biar gak diblok browser) */
+document.body.addEventListener("click", function(){
+    music.play();
+}, { once:true });
+
+/* loop 36 detik */
+music.addEventListener("timeupdate", function(){
+    if(music.currentTime >= 36){
+        music.currentTime = 0;
+    }
+});
+
+/* mute unmute */
+control.addEventListener("click", function(e){
+    e.stopPropagation();
+
+    if(music.volume === 0){
+        music.volume = 1;
+        control.innerHTML = "🔊";
+    }else{
+        music.volume = 0;
+        control.innerHTML = "🔇";
+    }
+});
+</script>
+
+</body>
+</html>
